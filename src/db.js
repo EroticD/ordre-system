@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 import { DatabaseSync } from "node:sqlite";
 
 const SCHEMA = `

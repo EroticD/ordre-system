@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 const { contextBridge, ipcRenderer } = require("electron");
 
 const invoke = (channel) => (...args) => ipcRenderer.invoke(channel, ...args);

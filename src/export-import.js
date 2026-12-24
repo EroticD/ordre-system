@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // CSV- og JSON-eksport/import for det frittstående ordresystemet.
 // CSV-filene har stabile engelske kolonnenavn, BOM og CRLF for norsk Excel.
 import { randomUUID } from "node:crypto";

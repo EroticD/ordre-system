@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // HTML-maler for PDF-utskrift av faktura, tilbud og ordrebekreftelse.
 // Alt innhold kommer fra et frosset snapshot (eller et utkast bygget av service.js).
 import { formatDateNo, formatNumberWithCurrency } from "./domain.js";

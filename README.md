@@ -1,7 +1,12 @@
 # Ordre – lokalt ordresystem
 
+[![CI](https://github.com/EroticD/ordre-system/actions/workflows/ci.yml/badge.svg)](https://github.com/EroticD/ordre-system/actions/workflows/ci.yml)
+[![License: GPL v3 or later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
+
 Frittstående desktop-app for salgsflyten i FSM-plattformen:
 **kunder → tilbud → salgsordre → faktura → betaling**.
+
+Kildekode: <https://github.com/EroticD/ordre-system> · Lisens: GPL-3.0-or-later ([LICENSE](LICENSE), [NOTICE](NOTICE)).
 
 Appen er en Electron-app med innebygd SQLite-database (Node sin innebygde
 `node:sqlite`, ingen native moduler). Alt lagres lokalt på maskinen, det er
@@ -9,7 +14,7 @@ ingen innlogging og ingen nettverkstilkobling.
 
 ## Kom i gang
 
-Krav: Node 22.5 eller nyere (testet på Node 26) og Linux med grafisk skjerm.
+Krav: Node 24 eller nyere (testet på Node 26) og Linux med grafisk skjerm.
 Electron følger med som dev-avhengighet og bruker sin egen Node-runtime.
 
 ```bash
@@ -106,9 +111,14 @@ ORDRE_SMOKE_SCREENSHOT_DIR=/tmp/skudd ORDRE_SMOKE_PDF=/tmp/faktura.pdf \
 npx electron .
 ```
 
+GitHub Actions (`.github/workflows/ci.yml`) kjører syntaksjekk og `npm test`,
+og en egen jobb kjører Electron-røyktesten under `xvfb-run` på hver push og
+pull request mot `main`.
+
 ## Prosjektstruktur
 
 ```
+.github/workflows/   CI: syntaksjekk, tester og Electron-røyktest
 src/
   main.js            Electron main-prosess, vinduer, IPC, PDF-filvalg
   preload.cjs        contextBridge-API til rendereren
@@ -120,6 +130,8 @@ src/
   renderer/          index.html, styles.css, app.js (vanilla JS, uten bygg)
 tests/               node:test-tester
 scripts/             install-desktop-entry.mjs
+LICENSE              GNU GPL v3
+NOTICE               opphav og attribusjon
 ```
 
 ## Utledet fra FSM-plattformen
@@ -143,5 +155,17 @@ scripts/             install-desktop-entry.mjs
   e-post/SMS/push, betalingsleverandører, kreditnota/refusjon, regnskap,
   purring/inkasso, lager, EHF/Peppol, KID/OCR, vedlegg og dokumentbibliotek.
 
-Koden er utledet fra FSM-plattformen, som er lisensiert under BUSL-1.1. Se
-`~/Work/fsm-platform/LICENSE` for lisensbetingelsene.
+## Lisens og opprinnelse
+
+Prosjektet er utgitt under **GNU General Public License, versjon 3 eller senere**
+(GPL-3.0-or-later). Se [LICENSE](LICENSE) for full lisens tekst og
+[NOTICE](NOTICE) for opphav og attribusjon. Kildekoden ligger på
+<https://github.com/EroticD/ordre-system>.
+
+Ordresystemet er utledet fra FSM-plattformen (© 2026 Kristoffer Garshol,
+lisensiert under Business Source License 1.1). Rettighetshaveren publiserer
+denne frittstående applikasjonen under GPL-3.0-or-later.
+
+Bidrag og feilrapporter er velkomne via issues og pull requests på GitHub.
+Kjør `npm test` (og gjerne Electron-røyktesten) før du sender en pull request;
+bidrag forutsettes lisensiert under GPL-3.0-or-later.

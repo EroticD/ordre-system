@@ -1,0 +1,24 @@
+Ordre – lokalt ordresystem
+Copyright (C) 2026 Kristoffer Garshol
+
+Dette programmet er fri programvare: du kan videredistribuere det og/eller
+modifisere det under betingelsene i GNU General Public License slik den er
+publisert av Free Software Foundation, enten versjon 3 av lisensen eller
+(enhver senere versjon). Se LICENSE for full lisens tekst.
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version.
+
+Opprinnelse / attribution
+-------------------------
+Ordresystemets domenemodell og forretningsregler (beregning av rabatt, MVA og
+valuta, statusløp for tilbud, salgsordrer og fakturaer, nummerserier og
+dokument-snapshot) er utledet fra FSM-plattformen (fsm-platform),
+© 2026 Kristoffer Garshol. FSM-plattformen distribueres separat under
+Business Source License 1.1. Denne frittstående applikasjonen publiseres av
+rettighetshaveren under GPL-3.0-or-later.
+
+Se README.md for hvilke kilder i FSM-plattformen som er portert og hvilke
+bevisste forenklinger som er gjort.

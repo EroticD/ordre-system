@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Legger en .desktop-fil i brukerens programmeny for lokal kjøring av Ordre.
 import fs from "node:fs";
 import os from "node:os";

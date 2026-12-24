@@ -12,12 +12,22 @@
     "desktop:install": "node scripts/install-desktop-entry.mjs"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "dependencies": {
     "decimal.js": "^10.6.0"
   },
   "devDependencies": {
     "electron": "^45.8.2"
+  },
+  "license": "GPL-3.0-or-later",
+  "author": "Kristoffer Garshol <garshol@duck.com>",
+  "homepage": "https://github.com/EroticD/ordre-system#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EroticD/ordre-system.git"
+  },
+  "bugs": {
+    "url": "https://github.com/EroticD/ordre-system/issues"
   }
 }

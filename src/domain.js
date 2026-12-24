@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Domeneregler for ordresystemet – portert fra FSM-plattformens
 // src/lib/billing.ts, src/lib/sales-order.ts og src/server/{quotes,invoices,sales-orders}.ts.
 // Alle beløp regnes med decimal.js og rundes til øre med halv opp.

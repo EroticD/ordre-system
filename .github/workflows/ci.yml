@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+          cache: npm
+      - run: npm ci
+      - name: Syntax check
+        run: |
+          for f in src/*.js src/preload.cjs src/renderer/app.js scripts/*.mjs tests/*.js; do
+            node --check "$f"
+          done
+      - name: Unit and integration tests
+        run: npm test
+
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+          cache: npm
+      - name: Install Electron runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            xvfb libgtk-3-0 libnotify4 libnss3 libxss1 libxtst6 xdg-utils \
+            libatspi2.0-0 libsecret-1-0 libgbm1 libasound2t64
+      - run: npm ci
+      - name: Electron smoke test through IPC
+        run: |
+          ORDRE_SYSTEM_DB=/tmp/ordre-ci.db ORDRE_APP_SMOKE=1 \
+            timeout 90 xvfb-run -a npx electron --no-sandbox .

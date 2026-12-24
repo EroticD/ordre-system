@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Renderer for Ordre – lokalt ordresystem (vanilla JS, ingen byggetrinn).
 
 // ---------------------------------------------------------------------------
