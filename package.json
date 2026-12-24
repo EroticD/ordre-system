@@ -1,0 +1,23 @@
+{
+  "name": "ordre-system",
+  "version": "0.1.0",
+  "description": "Standalone lokalt ordresystem for tilbud, salgsordrer, fakturaer og kunder",
+  "private": true,
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.js",
+    "smoke": "ORDRE_APP_SMOKE=1 electron .",
+    "desktop:install": "node scripts/install-desktop-entry.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "decimal.js": "^10.6.0"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  }
+}
